@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy – Trucking With PHP | Trucking Dispatch Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #E8A020;
+    --gold-dark: #C4841A;
+    --navy: #0D1B2A;
+    --navy-mid: #152233;
+    --navy-light: #1E3148;
+    --steel: #2C4A6E;
+    --white: #FFFFFF;
+    --offwhite: #F7F5F0;
+    --muted: #8A9BB0;
+    --text: #1A2B3C;
+    --text-light: #4A6080;
+    --border: rgba(255,255,255,0.08);
+    --border-light: rgba(0,0,0,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ── TOP NAV ── */
+  nav {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-icon svg { width: 22px; height: 22px; fill: var(--navy); }
+  .logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .logo-text span { color: var(--gold); display: block; font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: var(--muted); font-size: 13px; font-weight: 500; text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-badge { background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 700; padding: 5px 14px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+  }
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+    display: block;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(13,27,42,0.92) 40%, rgba(13,27,42,0.55) 100%);
+  }
+  .hero-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 6%;
+    max-width: 720px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 6vw, 68px);
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    max-width: 480px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+  }
+  .hero-meta strong { color: rgba(255,255,255,0.8); font-weight: 500; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--navy);
+    padding: .9rem 2rem;
+  }
+  .trust-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .trust-item svg { width: 16px; height: 16px; fill: var(--gold); flex-shrink: 0; }
+
+  /* ── LAYOUT ── */
+  .page-body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { position: sticky; top: 80px; }
+  .toc-card {
+    background: var(--navy);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .toc-header {
+    background: var(--gold);
+    padding: .75rem 1.25rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc-header svg { width: 16px; height: 16px; fill: var(--navy); }
+  .toc-list { list-style: none; padding: .75rem 0; }
+  .toc-list li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: .55rem 1.25rem;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all .2s;
+    border-left: 3px solid transparent;
+  }
+  .toc-list li a:hover {
+    color: var(--gold);
+    background: rgba(255,255,255,0.04);
+    border-left-color: var(--gold);
+  }
+  .toc-list li a .num {
+    background: rgba(255,255,255,0.08);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sidebar-cta {
+    margin-top: 1.25rem;
+    background: var(--navy);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cta-img-wrap { position: relative; height: 140px; overflow: hidden; }
+  .cta-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .cta-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, rgba(13,27,42,0.9));
+  }
+  .cta-body { padding: 1rem 1.25rem 1.25rem; }
+  .cta-body p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .cta-btn {
+    display: block;
+    background: var(--gold);
+    color: var(--navy);
+    text-align: center;
+    padding: .65rem 1rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background .2s;
+  }
+  .cta-btn:hover { background: var(--gold-dark); }
+
+  /* ── MAIN CONTENT ── */
+  .main-content { min-width: 0; }
+
+  /* Section */
+  .pp-section {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border-light);
+    background: var(--white);
+  }
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--navy);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-icon svg { width: 22px; height: 22px; fill: var(--gold); }
+  .section-head h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+  .section-head .sec-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .section-body { padding: 1.75rem 2rem; }
+  .section-body p {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+  .section-body p:last-child { margin-bottom: 0; }
+
+  /* Lists */
+  .pp-list { list-style: none; }
+  .pp-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 14.5px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .pp-list li:last-child { border-bottom: none; }
+  .pp-list li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+  .pp-list li strong { color: var(--text); font-weight: 600; }
+
+  /* Sub-heading */
+  .sub-h { 
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text);
+    letter-spacing: 0.03em;
+    margin: 1.75rem 0 .75rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+  }
+
+  /* SMS consent grid */
+  .consent-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 1rem 0;
+  }
+  .consent-card {
+    background: var(--offwhite);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .consent-card-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--navy);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .consent-card-icon svg { width: 18px; height: 18px; fill: var(--gold); }
+  .consent-card strong { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .consent-card p { font-size: 13px; color: var(--text-light); margin: 0; line-height: 1.55; }
+
+  /* STOP banner */
+  .stop-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 1.1rem 1.5rem;
+    margin-top: 1rem;
+  }
+  .stop-pill {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    padding: 6px 16px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .stop-banner p { font-size: 13.5px; color: rgba(255,255,255,0.7); margin: 0; line-height: 1.6; }
+  .stop-banner strong { color: var(--gold); }
+
+  /* Highlight box */
+  .highlight-box {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-left: 4px solid var(--gold);
+  }
+  .highlight-box svg { width: 20px; height: 20px; fill: var(--gold); flex-shrink: 0; margin-top: 2px; }
+  .highlight-box p { font-size: 14px; color: rgba(255,255,255,0.75); margin: 0; line-height: 1.65; }
+
+  /* No-sell box */
+  .nosell-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #F0FBF5;
+    border: 1px solid #A8DFC0;
+    border-radius: 8px;
+    padding: 1.1rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .nosell-box svg { width: 24px; height: 24px; fill: #1E7A4A; flex-shrink: 0; }
+  .nosell-box p { font-size: 14px; color: #1E4D35; margin: 0; line-height: 1.6; }
+
+  /* Rights grid */
+  .rights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 1rem; }
+  .rights-card {
+    background: var(--offwhite);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+  .rights-card .ri { width: 42px; height: 42px; background: var(--navy); border-radius: 8px; margin: 0 auto .75rem; display: flex; align-items: center; justify-content: center; }
+  .rights-card .ri svg { width: 20px; height: 20px; fill: var(--gold); }
+  .rights-card p { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+
+  /* Image section */
+  .img-break {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center 40%;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--offwhite);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+  .contact-row .ci { width: 38px; height: 38px; background: var(--navy); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-row .ci svg { width: 18px; height: 18px; fill: var(--gold); }
+  .contact-row span { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 2px; }
+  .contact-row a, .contact-row strong { font-size: 14px; color: var(--text); font-weight: 600; text-decoration: none; display: block; }
+  .contact-row a:hover { color: var(--gold-dark); }
+
+  /* Footer */
+  footer {
+    background: var(--navy);
+    border-top: 3px solid var(--gold);
+    padding: 3rem 2rem 2rem;
+    margin-top: 2rem;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+  .footer-brand p { font-size: 13px; color: var(--muted); margin-top: .75rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .9rem;
+  }
+  .footer-col a { display: block; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: .5rem; transition: color .2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-bottom p { font-size: 12px; color: var(--muted); }
+  .footer-bottom strong { color: var(--gold); }
+  .dot-sep { color: var(--muted); margin: 0 6px; }
+
+  @media (max-width: 900px) {
+    .page-body { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .consent-grid { grid-template-columns: 1fr; }
+    .rights-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero { height: 360px; }
+    .hero h1 { font-size: 36px; }
+    .rights-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .section-body { padding: 1.25rem 1.25rem; }
+    .section-head { padding: 1.25rem 1.25rem; }
+  }
+  .logo-icon img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+@media (max-width: 768px) {
+
+            /* 1. LOGO & TEXT FIX */
+            nav img,
+            .navbar-brand img,
+            [class*="logo"] img {
+                width: 100% !important;
+                height: auto !important;
+                max-height: 50px !important;
+                object-fit: contain !important;
+                display: block !important;
+                margin: 0 !important;
+            }
+
+            .navbar-brand,
+            [class*="logo-container"],
+            .logo,
+            nav .logo-box {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                gap: 8px !important;
+                white-space: nowrap !important;
+            }
+
+            .navbar-brand h1,
+            .navbar-brand span,
+            [class*="logo"] h1,
+            [class*="logo"] span,
+            .logo-text {
+                font-size: 1.30rem !important;
+                font-weight: bold !important;
+                display: inline-block !important;
+                white-space: nowrap !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* 2. SPACING & LINKS FIX (Compact layout taaki click aasan ho) */
+            .nav-links,
+            nav ul {
+                gap: 2px !important;
+                padding-top: 5px !important;
+                padding-bottom: 5px !important;
+            }
+
+            .nav-links li {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+
+            .nav-links a,
+            .dropdown-toggle {
+                padding-top: 8px !important;
+                padding-bottom: 8px !important;
+                margin: 0 !important;
+                display: block !important;
+                width: 100% !important;
+            }
+
+            /* 3. DROPDOWN SUB-MENU LOGIC (Default mein hidden) */
+            /* Yahan se humne parent .dropdown ka display rule hata diya hai taaki Cross (X) dabaane par poora menu bina tangee ke band ho sake */
+            .dropdown-menu,
+            .nav-links .dropdown .dropdown-menu {
+                display: none !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+            }
+
+            /* 4. CLICK TOGGLE: Sirf 'touch-open' class aane par sub-menu niche khulega */
+            .nav-links .dropdown.touch-open .dropdown-menu,
+            .dropdown.touch-open .dropdown-menu {
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                position: static !important;
+                width: 100% !important;
+                box-shadow: none !important;
+                padding-left: 20px !important;
+                padding-top: 4px !important;
+                padding-bottom: 4px !important;
+            }
+
+            .dropdown-menu a {
+                padding-top: 6px !important;
+                padding-bottom: 6px !important;
+            }
+        }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      
+      <div class="logo-icon">
+        <img src="logo.jpeg" alt="Trucking With PHP Logo">
+      </div>
+
+      <div class="logo-text">
+    <h2>Trucking With PHP</h2>
+</div>
+    </a>
+<ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                
+                <li><a href="about.html">About Us</a></li>
+                
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                
+            </ul>
+            
+        </div>
+    </nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img"
+    src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1600&q=80&auto=format&fit=crop"
+    alt="Semi trucks on highway at sunset" loading="eager">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Legal &amp; Compliance</span>
+    <h1>Privacy <em>Policy</em></h1>
+    <p class="hero-sub">How Trucking With PHP collects, uses, and protects your personal information across our dispatch and communication services.</p>
+    <div class="hero-meta">
+      <span><strong>Effective:</strong> June 6, 2026</span>
+      
+      
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      Data Protected
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+      No Data Sold
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      SMS Opt-Out Available
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+      Secure &amp; Encrypted
+    </div>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="toc-card">
+      <div class="toc-header">
+        <svg viewBox="0 0 24 24"><path d="M3 9h14V7H3v2zm0 4h14v-2H3v2zm0 4h7v-2H3v2zm16 0h2v-2h-2v-4h2v-2h-2V9h2V7h-2V5h-4v14h4v-2z"/></svg>
+        Contents
+      </div>
+      <ul class="toc-list">
+        <li><a href="#intro"><span class="num">1</span> Introduction</a></li>
+        <li><a href="#collect"><span class="num">2</span> Information We Collect</a></li>
+        <li><a href="#use"><span class="num">3</span> How We Use It</a></li>
+        <li><a href="#sms"><span class="num">4</span> SMS Communications</a></li>
+        <li><a href="#terms"><span class="num">5</span> Terms &amp; Conditions</a></li>
+        <li><a href="#share"><span class="num">6</span> Sharing Your Data</a></li>
+        <li><a href="#security"><span class="num">7</span> Data Security</a></li>
+        <li><a href="#rights"><span class="num">8</span> Your Rights</a></li>
+        <li><a href="#thirdparty"><span class="num">9</span> Third-Party Links</a></li>
+        <li><a href="#changes"><span class="num">10</span> Policy Changes</a></li>
+        <li><a href="#contact"><span class="num">11</span> Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-cta">
+      <div class="cta-img-wrap">
+        <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=600&q=80&auto=format&fit=crop"
+          alt="Truck driver in cab" loading="lazy">
+      </div>
+      <div class="cta-body">
+        <p>Need help with dispatching or have a compliance question? Our team is ready.</p>
+        <a href="mailto:dispatch@truckingwithphp.com" class="cta-btn">Contact Our Team</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- Section 1 -->
+    <div class="pp-section" id="intro">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 01</span>
+          <h2>Introduction</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <img class="img-break"
+          src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80&auto=format&fit=crop"
+          alt="Dispatch operations center" loading="lazy">
+        <p>Welcome to <strong>Trucking With PHP</strong> — a professional trucking dispatch service dedicated to keeping freight moving efficiently and reliably across the nation. We value your privacy and are committed to protecting your personal information.</p>
+        <p>This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, use our dispatch services, or interact with us via SMS or other communication channels. Whether you are an owner-operator, fleet manager, or freight broker, your trust matters to us.</p>
+        <p>By using our services, you agree to the terms described in this policy. Please read it carefully.</p>
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="pp-section" id="collect">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.86.18-1.3C18 2.12 15.88 0 13.3 0c-1.3 0-2.4.52-3.27 1.36L9 3.39 7.97 1.36C7.1.52 6 0 4.7 0 2.12 0 0 2.12 0 4.7c0 .44.11.86.18 1.3H0v4h24V6h-4zm-8-3.93c.38-.36.88-.57 1.4-.57C14.76 1.5 16 2.74 16 4.3c0 .24-.06.46-.12.7H8.83L12 2.07zM4.7 5c-1.56 0-2.8-1.24-2.8-2.8 0-.11.02-.22.03-.32L6 4.99H4.7zM2 12h20v10H2V12z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 02</span>
+          <h2>Information We Collect</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>As a trucking dispatch service, we collect information necessary to coordinate loads, communicate with drivers and brokers, and deliver our services effectively. We may collect:</p>
+        <ul class="pp-list">
+          <li><strong>Personal Information:</strong> Name, email address, phone number, company name, MC/DOT numbers, and other contact and business details.</li>
+          <li><strong>Communication Data:</strong> SMS messages, emails, phone call records, and other correspondence related to dispatch coordination.</li>
+          <li><strong>Usage Data:</strong> Information on how you interact with our website and digital services, including IP address and browser type.</li>
+          <li><strong>Operational Data:</strong> Load details, freight routes, delivery schedules, and carrier information necessary to provide dispatch services.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="pp-section" id="use">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 03</span>
+          <h2>How We Use Your Information</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>We use the information we collect to operate our trucking dispatch business and serve you effectively:</p>
+        <ul class="pp-list">
+          <li>To provide, operate, and maintain our dispatch and freight coordination services.</li>
+          <li>To communicate with you via SMS, email, and phone for load updates, dispatch notifications, and service alerts.</li>
+          <li>To coordinate with freight brokers, carriers, and drivers on your behalf.</li>
+          <li>To send promotional communications about our services (with your consent).</li>
+          <li>To comply with Department of Transportation (DOT) regulations and other legal obligations.</li>
+          <li>To improve our services and analyze usage patterns on our platform.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="pp-section" id="sms">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 04</span>
+          <h2>SMS Communication &amp; Consent</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>By providing your phone number and opting in, you consent to receive text messages from Trucking With PHP related to dispatch updates, load notifications, service alerts, and promotions.</p>
+
+        <div class="sub-h">4.1 — Consent Collection Methods</div>
+        <div class="consent-grid">
+          <div class="consent-card">
+            <div class="consent-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+            </div>
+            <div>
+              <strong>Website Opt-In</strong>
+              <p>Via web forms, checkboxes, or pop-ups during registration or service inquiries.</p>
+            </div>
+          </div>
+          <div class="consent-card">
+            <div class="consent-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div>
+              <strong>Verbal Consent</strong>
+              <p>Collected by phone; a confirmation SMS is sent immediately to document consent.</p>
+            </div>
+          </div>
+          <div class="consent-card">
+            <div class="consent-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div>
+              <strong>Written Consent</strong>
+              <p>Explicit consent in writing, physical documents, or signed carrier agreements.</p>
+            </div>
+          </div>
+          <div class="consent-card">
+            <div class="consent-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+            </div>
+            <div>
+              <strong>Third-Party Platforms</strong>
+              <p>Must disclose that Trucking With PHP will contact you via SMS with opt-out info.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-h">4.2 — What You Are Informed of at Opt-In</div>
+        <ul class="pp-list">
+          <li>The specific purpose of SMS communications (dispatch alerts, load updates, promotions).</li>
+          <li>Messaging frequency expectations — frequency varies based on active loads.</li>
+          <li>Standard messaging and data rate disclaimers.</li>
+          <li>Instructions for opting out — reply <strong>STOP</strong> at any time.</li>
+          <li>Instructions for assistance — reply <strong>HELP</strong> or contact us via our website.</li>
+        </ul>
+
+        <div class="sub-h">4.3 — Opting Out &amp; Support</div>
+        <div class="stop-banner">
+          <span class="stop-pill">STOP</span>
+          <p>Text <strong>STOP</strong> at any time to stop all SMS messages. Text <strong>HELP</strong> for support and assistance. Message frequency varies. Standard message and data rates may apply.</p>
+        </div>
+
+        <div class="sub-h">4.4 — Data Retention for SMS Consent</div>
+        <div class="highlight-box">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+          <p>All SMS opt-in consent records — including timestamps, IP addresses, consent methods, and communication logs — are securely stored and maintained for audit and regulatory compliance purposes.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5 -->
+    <div class="pp-section" id="terms">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.86.18-1.3C18 2.12 15.88 0 13.3 0c-1.3 0-2.4.52-3.27 1.36L9 3.39 7.97 1.36C7.1.52 6 0 4.7 0 2.12 0 0 2.12 0 4.7c0 .44.11.86.18 1.3H0v4h24V6h-4zM2 22h20V10H2v12z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 05</span>
+          <h2>Terms &amp; Conditions Summary</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>For full details on the types of SMS messages you may receive — including appointment reminders, dispatch alerts, load confirmations, and account notifications — please review our full Terms &amp; Conditions.</p>
+        <ul class="pp-list">
+          <li>Messaging frequency may vary depending on active dispatch activity.</li>
+          <li>Standard message and data rates may apply per your mobile carrier plan.</li>
+          <li>To opt out at any time, text <strong>STOP</strong> to any message you receive from us.</li>
+          <li>For assistance, text <strong>HELP</strong> or visit our website's contact page.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 6 -->
+    <div class="pp-section" id="share">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 06</span>
+          <h2>Sharing Your Information</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="nosell-box">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          <p><strong>We do not sell or rent your personal information to third parties.</strong> Your data is yours — we only use it to serve you.</p>
+        </div>
+        <p>We may share information with trusted third-party service providers — such as load boards, factoring companies, and communication platforms — strictly to assist in delivering our dispatch services, in compliance with this Privacy Policy.</p>
+        <p>All third-party partners are vetted and required to maintain confidentiality standards consistent with industry regulations.</p>
+      </div>
+    </div>
+
+    <!-- Section 7 -->
+    <div class="pp-section" id="security">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 07</span>
+          <h2>Data Security</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <img class="img-break"
+          src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=80&auto=format&fit=crop"
+          alt="Data security and technology" loading="lazy">
+        <p>We implement industry-standard technical and organizational security measures to protect your personal information from unauthorized access, disclosure, alteration, or destruction.</p>
+        <p>Our security practices include encrypted data transmission, access controls, secure data storage, and regular audits. While no method of transmission over the internet is 100% secure, we are committed to maintaining appropriate safeguards to protect your data.</p>
+      </div>
+    </div>
+
+    <!-- Section 8 -->
+    <div class="pp-section" id="rights">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 08</span>
+          <h2>Your Rights</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>As our customer, you have the following rights regarding your personal information:</p>
+        <div class="rights-grid">
+          <div class="rights-card">
+            <div class="ri"><svg viewBox="0 0 24 24"><path d="M9 5H7c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-2c0-1.1-.9-2-2-2s-2 .9-2 2zm2 0c0-.55.45-1 1-1s1 .45 1 1h-2zm4 12H9v-1h6v1zm0-3H9v-1h6v1zm0-3H9v-1h6v1z"/></svg></div>
+            <p>Access, update, or delete your personal information at any time.</p>
+          </div>
+          <div class="rights-card">
+            <div class="ri"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+            <p>Opt out of marketing and SMS communications at any time.</p>
+          </div>
+          <div class="rights-card">
+            <div class="ri"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg></div>
+            <p>Request a full report of what information we hold about you.</p>
+          </div>
+        </div>
+        <p style="margin-top:1rem;">To exercise any of these rights, contact us at the email listed in Section 11 below.</p>
+      </div>
+    </div>
+
+    <!-- Section 9 -->
+    <div class="pp-section" id="thirdparty">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 09</span>
+          <h2>Third-Party Links</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>Our website may contain links to third-party websites, load boards, or partner platforms. We are not responsible for the privacy practices or content of those external sites.</p>
+        <p>We encourage you to review the privacy policies of any third-party sites you visit through links on our platform.</p>
+      </div>
+    </div>
+
+    <!-- Section 10 -->
+    <div class="pp-section" id="changes">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 10</span>
+          <h2>Changes to This Policy</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>We may update this Privacy Policy from time to time to reflect changes in our services, operations, or applicable laws. Any changes will be posted on this page with an updated effective date.</p>
+        <p>We encourage you to review this policy periodically. Continued use of our services after any updates constitutes your acceptance of the revised policy.</p>
+      </div>
+    </div>
+
+    <!-- Section 11 -->
+    <div class="pp-section" id="contact">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <div>
+          <span class="sec-num">Section 11</span>
+          <h2>Contact Us</h2>
+        </div>
+      </div>
+      <div class="section-body">
+        <p>If you have any questions, concerns, or requests regarding this Privacy Policy or how we handle your personal data, please reach out to us directly:</p>
+        <div class="contact-grid">
+          <div class="contact-row">
+            <div class="ci"><svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5S5.17 15.5 6 15.5 7.5 16.17 7.5 17 6.83 18.5 6 18.5zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12H3V6h14v6z"/></svg></div>
+            <div>
+              <span>Company</span>
+              <strong>Trucking With PHP</strong>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="ci"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+            <div>
+              <span>Service Type</span>
+              <strong>Trucking Dispatch</strong>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="ci"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+            <div>
+              <span>Email</span>
+              <a href="mailto:dispatch@truckingwithphp.com">dispatch@truckingwithphp.com</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="ci"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+            <div>
+              <span>Website</span>
+              <a href="https://www.TRUCKING WITH PHP.com" target="_blank" rel="noopener">www.TRUCKING WITH PHP.com</a>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:1.5rem; font-size:14px; color:var(--text-light);">By using our services and opting in to SMS communications, you acknowledge that you have read and agreed to this Privacy Policy.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zm-.5 1.5L21.46 12H17V9.5h2.5zM6 18.5c-.83 0-1.5-.67-1.5-1.5S5.17 15.5 6 15.5 7.5 16.17 7.5 17 6.83 18.5 6 18.5zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <div class="logo-text">
+            <h2>Trucking With PHP</h2>
+          </div>
+        </a>
+        <p style="margin-top:.9rem;">Professional trucking dispatch services keeping freight moving across the nation. Your loads, our priority.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#">Home</a>
+        <a href="#">Our Services</a>
+        <a href="#">About Us</a>
+        <a href="#">Get a Quote</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">SMS Policy</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 <strong>Trucking With PHP</strong>. All rights reserved.</p>
+      <p>
+        <a href="#" style="color:var(--muted);text-decoration:none;font-size:12px;">Privacy Policy</a>
+        <span class="dot-sep">·</span>
+        <a href="#" style="color:var(--muted);text-decoration:none;font-size:12px;">Terms &amp; Conditions</a>
+        <span class="dot-sep">·</span>
+        <span>Effective: June 6, 2026</span>
+      </p>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

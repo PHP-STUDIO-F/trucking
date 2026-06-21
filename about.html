@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – Trucking With PHP | Nationwide Trucking Dispatch Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #E8A020;
+    --gold-dark: #C4841A;
+    --gold-light: #F5C254;
+    --navy: #0D1B2A;
+    --navy-mid: #152233;
+    --navy-light: #1E3148;
+    --steel: #2C4A6E;
+    --white: #FFFFFF;
+    --offwhite: #F7F5F0;
+    --muted: #8A9BB0;
+    --text: #1A2B3C;
+    --text-light: #4A6080;
+    --border: rgba(255,255,255,0.08);
+    --border-light: rgba(0,0,0,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--offwhite); color: var(--text); line-height: 1.7; }
+
+  /* ── NAV ── */
+  nav { background: var(--offwhite); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--gold); }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-icon { width: 38px; height: 38px; background: var(--gold); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .logo-icon svg { width: 22px; height: 22px; fill: var(--navy); }
+  .logo-text { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; color: var(--navy); letter-spacing: 0.03em; line-height: 1; }
+  .logo-text span { color: var(--orange); display: block; font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: var(--muted); font-size: 13px; font-weight: 500; text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-badge { background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 700; padding: 5px 14px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── HERO ── */
+  .hero { position: relative; height: 520px; overflow: hidden; }
+  .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(13,27,42,0.95) 35%, rgba(13,27,42,0.4) 100%); }
+  .hero-content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 6%; max-width: 760px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 2px; background: var(--gold); }
+  .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(46px, 6vw, 72px); color: var(--white); line-height: 1; letter-spacing: -0.01em; margin-bottom: 1.25rem; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-sub { font-size: 16px; color: rgba(255,255,255,0.65); font-weight: 300; max-width: 500px; margin-bottom: 2rem; line-height: 1.7; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--navy); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; padding: .75rem 1.75rem; border-radius: 6px; text-decoration: none; transition: background .2s; }
+  .hero-cta:hover { background: var(--gold-dark); }
+  .hero-cta svg { width: 18px; height: 18px; fill: var(--navy); }
+
+  /* ── STATS BAR ── */
+  .stats-bar { background: var(--gold); }
+  .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat-item { padding: 1.4rem 1.5rem; text-align: center; border-right: 1px solid rgba(0,0,0,0.12); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; font-weight: 600; color: rgba(13,27,42,0.65); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-alt { background: var(--white); }
+  .section-dark { background: var(--navy); }
+
+  /* Section eyebrow */
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: .75rem; }
+  .eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--gold); }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 48px); color: var(--text); line-height: 1.05; margin-bottom: 1rem; }
+  .section-title em { color: var(--gold); font-style: normal; }
+  .section-title-white { color: var(--white); }
+  .section-lead { font-size: 16px; color: var(--text-light); max-width: 600px; line-height: 1.75; }
+  .section-lead-muted { color: var(--muted); }
+
+  /* ── WHO WE ARE ── */
+  .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem; }
+  .who-img-wrap { position: relative; }
+  .who-img { width: 100%; height: 460px; object-fit: cover; object-position: center; border-radius: 12px; display: block; }
+  .who-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--gold);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  }
+  .who-badge-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 42px; color: var(--navy); line-height: 1; }
+  .who-badge-label { font-size: 12px; font-weight: 700; color: rgba(13,27,42,0.7); text-transform: uppercase; letter-spacing: 0.08em; }
+  .who-text p { font-size: 15px; color: var(--text-light); margin-bottom: 1.25rem; line-height: 1.8; }
+  .who-text p:last-child { margin-bottom: 0; }
+  .who-checks { margin-top: 2rem; display: flex; flex-direction: column; gap: 12px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; }
+  .check-item svg { width: 20px; height: 20px; fill: var(--gold); flex-shrink: 0; margin-top: 2px; }
+  .check-item p { font-size: 14.5px; color: var(--text); font-weight: 500; margin: 0; }
+
+  /* ── MISSION / VALUES ── */
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .value-card { background: var(--offwhite); border: 1px solid var(--border-light); border-radius: 12px; padding: 2rem 1.75rem; position: relative; overflow: hidden; transition: transform .2s; }
+  .value-card:hover { transform: translateY(-4px); }
+  .value-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
+  .value-icon { width: 52px; height: 52px; background: var(--navy); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+  .value-icon svg { width: 26px; height: 26px; fill: var(--gold); }
+  .value-card h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; color: var(--text); margin-bottom: .6rem; letter-spacing: 0.02em; }
+  .value-card p { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+
+  /* ── SERVICES ── */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3.5rem; }
+  .service-card { background: var(--navy-light); border: 1px solid var(--border); border-radius: 12px; padding: 2rem 1.75rem; transition: border-color .2s; }
+  .service-card:hover { border-color: var(--gold); }
+  .svc-icon { width: 48px; height: 48px; background: rgba(232,160,32,0.15); border-radius: 9px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+  .svc-icon svg { width: 24px; height: 24px; fill: var(--gold); }
+  .service-card h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; color: var(--white); margin-bottom: .6rem; letter-spacing: 0.02em; }
+  .service-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+  /* ── HOW IT WORKS ── */
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 3.5rem; position: relative; }
+  .steps-grid::before { content: ''; position: absolute; top: 36px; left: 12.5%; right: 12.5%; height: 2px; background: var(--gold); opacity: .3; z-index: 0; }
+  .step { text-align: center; padding: 0 1rem; position: relative; z-index: 1; }
+  .step-num { width: 72px; height: 72px; background: var(--navy); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
+  .step-num span { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 26px; color: var(--gold); }
+  .step h4 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; color: var(--text); margin-bottom: .5rem; }
+  .step p { font-size: 13.5px; color: var(--text-light); line-height: 1.65; }
+
+  /* ── WHY CHOOSE US ── */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem; }
+  .why-img { width: 100%; height: 420px; object-fit: cover; object-position: center; border-radius: 12px; display: block; }
+  .why-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .why-item { display: flex; align-items: flex-start; gap: 16px; padding: 1.25rem 1.5rem; background: var(--offwhite); border: 1px solid var(--border-light); border-radius: 10px; transition: border-color .2s; }
+  .why-item:hover { border-color: var(--gold); }
+  .why-item-icon { width: 44px; height: 44px; background: var(--navy); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .why-item-icon svg { width: 22px; height: 22px; fill: var(--gold); }
+  .why-item h4 { font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 3px; }
+  .why-item p { font-size: 13.5px; color: var(--text-light); line-height: 1.6; margin: 0; }
+
+  /* ── COVERAGE ── */
+  .coverage-wrap { margin-top: 3.5rem; }
+  .coverage-map-box { border-radius: 12px; overflow: hidden; position: relative; margin-bottom: 2.5rem; }
+  .coverage-map-img { width: 100%; height: 340px; object-fit: cover; object-position: center; display: block; }
+  .coverage-map-box::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(13,27,42,0.7)); border-radius: 12px; }
+  .coverage-label { position: absolute; bottom: 1.5rem; left: 1.5rem; z-index: 2; }
+  .coverage-label h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; color: var(--white); line-height: 1; }
+  .coverage-label p { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+  .lanes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .lane-card { background: var(--white); border: 1px solid var(--border-light); border-radius: 10px; padding: 1.25rem; display: flex; align-items: flex-start; gap: 12px; }
+  .lane-dot { width: 10px; height: 10px; background: var(--gold); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .lane-card h4 { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 3px; }
+  .lane-card p { font-size: 12.5px; color: var(--text-light); line-height: 1.55; margin: 0; }
+
+  /* ── TEAM ── */
+  .team-intro { max-width: 680px; margin-top: 1rem; }
+  .team-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .team-card { background: var(--white); border: 1px solid var(--border-light); border-radius: 12px; overflow: hidden; text-align: center; }
+  .team-img-wrap { height: 220px; overflow: hidden; }
+  .team-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .4s; }
+  .team-card:hover .team-img-wrap img { transform: scale(1.05); }
+  .team-info { padding: 1.25rem 1rem 1.5rem; }
+  .team-info h4 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; color: var(--text); margin-bottom: 4px; }
+  .team-info .role { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: .6rem; display: block; }
+  .team-info p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner { position: relative; overflow: hidden; }
+  .cta-bg { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+  .cta-overlay { position: absolute; inset: 0; background: rgba(13,27,42,0.88); }
+  .cta-content { position: relative; z-index: 1; padding: 5rem 2rem; text-align: center; max-width: 700px; margin: 0 auto; }
+  .cta-content h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 56px); color: var(--white); line-height: 1.05; margin-bottom: 1rem; }
+  .cta-content h2 em { color: var(--gold); font-style: normal; }
+  .cta-content p { font-size: 16px; color: rgba(255,255,255,0.65); margin-bottom: 2rem; }
+  .cta-buttons { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--navy); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; padding: .85rem 2rem; border-radius: 6px; text-decoration: none; transition: background .2s; }
+  .btn-primary:hover { background: var(--gold-dark); }
+  .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.3); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; padding: .85rem 2rem; border-radius: 6px; text-decoration: none; transition: border-color .2s, color .2s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); border-top: 3px solid var(--gold); padding: 3rem 2rem 2rem; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+  .footer-brand p { font-size: 13px; color: var(--muted); margin-top: .75rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: .9rem; }
+  .footer-col a { display: block; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: .5rem; transition: color .2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { font-size: 12px; color: var(--muted); }
+  .footer-bottom strong { color: var(--gold); }
+  .dot-sep { color: var(--muted); margin: 0 6px; }
+
+  @media (max-width: 1024px) {
+    .who-grid, .why-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .who-badge { right: 0; bottom: -10px; }
+    .values-grid, .services-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .steps-grid::before { display: none; }
+    .lanes-grid { grid-template-columns: 1fr 1fr; }
+    .team-cards { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .values-grid, .services-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .lanes-grid { grid-template-columns: 1fr; }
+    .team-cards { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero { height: 420px; }
+    .section { padding: 3.5rem 1.25rem; }
+  }
+  .logo-icon img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}@media (max-width: 768px) {
+
+            /* 1. LOGO & TEXT FIX */
+            nav img,
+            .navbar-brand img,
+            [class*="logo"] img {
+                width: 100% !important;
+                height: auto !important;
+                max-height: 50px !important;
+                object-fit: contain !important;
+                display: block !important;
+                margin: 0 !important;
+            }
+
+            .navbar-brand,
+            [class*="logo-container"],
+            .logo,
+            nav .logo-box {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                gap: 8px !important;
+                white-space: nowrap !important;
+            }
+
+            .navbar-brand h1,
+            .navbar-brand span,
+            [class*="logo"] h1,
+            [class*="logo"] span,
+            .logo-text {
+                font-size: 1.55rem !important;
+                font-weight: bold !important;
+                display: inline-block !important;
+                white-space: nowrap !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            /* 2. SPACING & LINKS FIX (Compact layout taaki click aasan ho) */
+            .nav-links,
+            nav ul {
+                gap: 2px !important;
+                padding-top: 5px !important;
+                padding-bottom: 5px !important;
+            }
+
+            .nav-links li {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+
+            .nav-links a,
+            .dropdown-toggle {
+                padding-top: 8px !important;
+                padding-bottom: 8px !important;
+                margin: 0 !important;
+                display: block !important;
+                width: 100% !important;
+            }
+
+            /* 3. DROPDOWN SUB-MENU LOGIC (Default mein hidden) */
+            /* Yahan se humne parent .dropdown ka display rule hata diya hai taaki Cross (X) dabaane par poora menu bina tangee ke band ho sake */
+            .dropdown-menu,
+            .nav-links .dropdown .dropdown-menu {
+                display: none !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+            }
+
+            /* 4. CLICK TOGGLE: Sirf 'touch-open' class aane par sub-menu niche khulega */
+            .nav-links .dropdown.touch-open .dropdown-menu,
+            .dropdown.touch-open .dropdown-menu {
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                position: static !important;
+                width: 100% !important;
+                box-shadow: none !important;
+                padding-left: 20px !important;
+                padding-top: 4px !important;
+                padding-bottom: 4px !important;
+            }
+
+            .dropdown-menu a {
+                padding-top: 6px !important;
+                padding-bottom: 6px !important;
+            }
+        }
+
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      
+      <div class="logo-icon">
+        <img src="logo.jpeg" alt="Trucking With PHP Logo">
+      </div>
+
+      <div class="logo-text">
+    <h2>Trucking With PHP</h2>
+</div>
+    </a>
+<ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                
+                <li><a href="about.html">About Us</a></li>
+                
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                
+            </ul>
+            
+        </div>
+    </nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1600&q=80&auto=format&fit=crop" alt="Truck on open highway" loading="eager">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Who We Are</span>
+    <h1>Moving America's <em>Freight</em> Forward</h1>
+    <p class="hero-sub">Trucking With PHP is a dedicated nationwide trucking dispatch service — connecting owner-operators and carriers to the best loads, better rates, and stress-free operations across all 48 states.</p>
+    <a href="mailto:dispatch@truckingwithphp.com" class="hero-cta">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      Get in Touch
+    </a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">48</div><div class="stat-label">States Covered</div></div>
+    <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Dispatch Support</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Owner-Op Focused</div></div>
+    <div class="stat-item"><div class="stat-num">$0</div><div class="stat-label">Hidden Fees</div></div>
+  </div>
+</div>
+
+<!-- WHO WE ARE -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <span class="eyebrow">Our Story</span>
+    <h2 class="section-title">Built by Truckers, <em>For Truckers</em></h2>
+    <div class="who-grid">
+      <div class="who-img-wrap">
+        <img class="who-img" src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=900&q=80&auto=format&fit=crop" alt="Trucking fleet on highway" loading="lazy">
+        <div class="who-badge">
+          <div class="who-badge-num">48</div>
+          <div class="who-badge-label">States Served</div>
+        </div>
+      </div>
+      <div class="who-text">
+        <p>At <strong>Trucking With PHP</strong>, we understand the trucking industry from the inside out. We know the pressures of the road — finding profitable loads, negotiating rates, managing paperwork, and staying compliant — because we've lived it.</p>
+        <p>That's why we built a dispatch service designed to take the stress off your shoulders. Whether you're a single owner-operator running a flatbed or a small fleet moving dry van freight, our team handles the heavy lifting behind the scenes so you can focus on what you do best: driving.</p>
+        <p>We operate coast to coast, covering all 48 contiguous states, with relationships across the nation's top load boards and freight brokers. Our dispatchers work hard to find you the best-paying loads, negotiate the rates you deserve, and keep your truck moving profitably.</p>
+        <div class="who-checks">
+          <div class="check-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            <p>No forced dispatch — you choose the loads you want to run.</p>
+          </div>
+          <div class="check-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            <p>Transparent flat-rate fees — no surprises, no hidden commissions.</p>
+          </div>
+          <div class="check-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            <p>Dedicated dispatcher assigned to your account from day one.</p>
+          </div>
+          <div class="check-item">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            <p>Rate confirmations, BOL handling, and check calls all included.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VALUES -->
+<section class="section">
+  <div class="section-inner">
+    <span class="eyebrow">What We Stand For</span>
+    <h2 class="section-title">Our Mission &amp; <em>Core Values</em></h2>
+    <p class="section-lead">Everything we do is guided by a simple mission: help owner-operators and carriers run more profitable, efficient, and stress-free trucking businesses.</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+        <h3>Integrity First</h3>
+        <p>We operate with complete transparency. No hidden fees, no misleading rates, and no false promises. What we tell you is exactly what you get.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+        <h3>Always Available</h3>
+        <p>The road doesn't stop at 5 PM, and neither do we. Our dispatch team is available around the clock to support you whenever you need us.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+        <h3>Driver-Centered</h3>
+        <p>You're not just a client — you're our partner. We build long-term relationships with our drivers and fight to keep your truck profitable mile after mile.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+        <h3>Less Paperwork</h3>
+        <p>We handle rate cons, BOLs, broker communication, and check calls so you spend more time driving and less time buried in admin work.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <h3>Nationwide Reach</h3>
+        <p>From coast to coast, we have established broker relationships and load board access covering all 48 contiguous states — finding you freight wherever you are.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div>
+        <h3>Better Pay Per Mile</h3>
+        <p>Our dispatchers are skilled negotiators. We push brokers for the rates your truck deserves and never settle for loads that don't make financial sense for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section-dark">
+  <div class="section-inner">
+    <span class="eyebrow">What We Do</span>
+    <h2 class="section-title section-title-white">Our Dispatch <em>Services</em></h2>
+    <p class="section-lead section-lead-muted">Everything an owner-operator or small carrier needs to run a profitable, well-managed trucking operation.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5S5.17 15.5 6 15.5 7.5 16.17 7.5 17 6.83 18.5 6 18.5zm13.5-9L21.46 12H17V9.5h2.5zM17 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></div>
+        <h3>Load Finding</h3>
+        <p>We search top load boards and our broker network daily to find you the highest-paying loads that match your equipment and preferred lanes.</p>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div>
+        <h3>Rate Negotiation</h3>
+        <p>Our dispatchers negotiate directly with brokers to secure competitive rates. We know what the market pays — and we fight to make sure you get it.</p>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+        <h3>Paperwork &amp; BOL</h3>
+        <p>Rate confirmations, bills of lading, broker setup packets — we handle the documentation so you can stay focused on driving.</p>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+        <h3>Check Calls</h3>
+        <p>We stay in contact with brokers throughout your run, providing updates and handling any issues that arise — so you can drive without interruption.</p>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <h3>Lane Planning</h3>
+        <p>We plan your freight lanes strategically to minimize deadhead miles and maximize revenue on every trip across the country.</p>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+        <h3>IFTA &amp; Compliance Support</h3>
+        <p>We help you stay organized with mileage logs, fuel records, and guidance on IFTA reporting and DOT compliance requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <span class="eyebrow">Simple Process</span>
+    <h2 class="section-title">How It <em>Works</em></h2>
+    <p class="section-lead">Getting started with Trucking With PHP is fast and simple. You'll be rolling with better loads in no time.</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num"><span>01</span></div>
+        <h4>Sign Up</h4>
+        <p>Contact us and provide your carrier details, MC number, and equipment type. Setup takes less than 24 hours.</p>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>02</span></div>
+        <h4>Meet Your Dispatcher</h4>
+        <p>You'll be assigned a dedicated dispatcher who learns your preferences, lanes, and rate expectations.</p>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>03</span></div>
+        <h4>Review Your Loads</h4>
+        <p>We find and present loads that match your criteria. You approve — we never dispatch without your go-ahead.</p>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>04</span></div>
+        <h4>Drive &amp; Get Paid</h4>
+        <p>We handle all communications while you haul. Paperwork is squared away and your payment comes on time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+  <div class="section-inner">
+    <span class="eyebrow">Our Advantage</span>
+    <h2 class="section-title">Why Carriers Choose <em>Trucking With PHP</em></h2>
+    <div class="why-grid">
+      <img class="why-img" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=900&q=80&auto=format&fit=crop" alt="Truck driver reviewing paperwork" loading="lazy">
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+          <div>
+            <h4>No Forced Dispatch</h4>
+            <p>You are always in control. We present options — you make the final call. No pressure, no obligations.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div>
+          <div>
+            <h4>Flat-Rate Pricing</h4>
+            <p>Simple, predictable flat weekly or per-load fees. No percentage cuts. You keep more of what you earn.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm.01 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+          <div>
+            <h4>24/7 Availability</h4>
+            <p>Your dispatcher is available when you need them — day or night, weekdays and weekends. The road never stops.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></div>
+          <div>
+            <h4>Strong Broker Relationships</h4>
+            <p>We've built trust with brokers across the country — meaning faster load booking, less haggling, and better rates for you.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+          <div>
+            <h4>Dedicated One-on-One Support</h4>
+            <p>You get a single point of contact who knows your operation, your preferences, and your goals — not a call center.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <span class="eyebrow">Coverage Area</span>
+    <h2 class="section-title">Nationwide Dispatch — <em>All 48 States</em></h2>
+    <p class="section-lead">No matter where your truck runs, we have the broker contacts and load board access to keep you moving profitably — from coast to coast.</p>
+    <div class="coverage-wrap">
+      <div class="coverage-map-box">
+        <img class="coverage-map-img" src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1200&q=80&auto=format&fit=crop" alt="Highway interchange aerial view" loading="lazy">
+        <div class="coverage-label">
+          <h3>All 48 Contiguous States</h3>
+          <p>Coast-to-coast dispatch coverage, 24 hours a day</p>
+        </div>
+      </div>
+      <div class="lanes-grid">
+        <div class="lane-card"><div class="lane-dot"></div><div><h4>Southeast</h4><p>FL, GA, AL, SC, NC, TN, MS, LA</p></div></div>
+        <div class="lane-card"><div class="lane-dot"></div><div><h4>Northeast</h4><p>NY, NJ, PA, MA, CT, MD, VA</p></div></div>
+        <div class="lane-card"><div class="lane-dot"></div><div><h4>Midwest</h4><p>IL, OH, MI, IN, WI, MN, MO, IA</p></div></div>
+        <div class="lane-card"><div class="lane-dot"></div><div><h4>Southwest &amp; West</h4><p>TX, CA, AZ, NV, CO, NM, OR, WA</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section">
+  <div class="section-inner">
+    <span class="eyebrow">Our People</span>
+    <h2 class="section-title">The Team Behind <em>Your Loads</em></h2>
+    <p class="section-lead">Our dispatchers are dedicated professionals who understand freight, speak broker language, and care about your bottom line.</p>
+    <div class="team-cards">
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80&auto=format&fit=crop&face" alt="Dispatch team member" loading="lazy">
+        </div>
+        <div class="team-info">
+          <h4>Operations Lead</h4>
+          <span class="role">Head of Dispatch</span>
+          <p>Oversees all dispatch operations and broker negotiations — making sure every carrier gets the best loads available.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80&auto=format&fit=crop&face" alt="Dispatch team member" loading="lazy">
+        </div>
+        <div class="team-info">
+          <h4>Carrier Relations</h4>
+          <span class="role">Driver Support Specialist</span>
+          <p>Your day-to-day point of contact — handling check calls, paperwork, and keeping your runs on track.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img-wrap">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80&auto=format&fit=crop&face" alt="Dispatch team member" loading="lazy">
+        </div>
+        <div class="team-info">
+          <h4>Freight Coordinator</h4>
+          <span class="role">Load Board Specialist</span>
+          <p>Works the load boards around the clock to source high-paying freight that fits your lanes and equipment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" style="min-height: 420px; position: relative;">
+  <img class="cta-bg" src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=1600&q=80&auto=format&fit=crop" alt="Truck at sunset" loading="lazy">
+  <div class="cta-overlay"></div>
+  <div class="cta-content">
+    <h2>Ready to Keep Your Truck <em>Moving?</em></h2>
+    <p>Join the carriers who trust Trucking With PHP to find better loads, negotiate stronger rates, and handle the details — so you can focus on the road.</p>
+    <div class="cta-buttons">
+      <a href="mailto:dispatch@truckingwithphp.com" class="btn-primary">Get Started Today</a>
+      <a href="tel:+1 (430) 280-1993" class="btn-outline">Call Our Dispatch Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zm-.5 1.5L21.46 12H17V9.5h2.5zM6 18.5c-.83 0-1.5-.67-1.5-1.5S5.17 15.5 6 15.5 7.5 16.17 7.5 17 6.83 18.5 6 18.5zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <div class="logo-text"><h2>Trucking With PHP</h2></div>
+        </a>
+        <p>Professional nationwide trucking dispatch services. Keeping owner-operators and carriers profitable — coast to coast.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="#">Our Services</a>
+        <a href="#">About Us</a>
+        <a href="#">Get a Quote</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">SMS Policy</a>
+        <a href="mailto:dispatch@truckingwithphp.com">dispatch@truckingwithphp.com</a>
+        <a href="http://www.truckingwithphp.com">www.truckingwithphp.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 <strong>Trucking With PHP</strong>. All rights reserved.</p>
+      <p>
+        <a href="#" style="color:var(--muted);text-decoration:none;font-size:12px;">Privacy Policy</a>
+        <span class="dot-sep">·</span>
+        <a href="#" style="color:var(--muted);text-decoration:none;font-size:12px;">Terms &amp; Conditions</a>
+        <span class="dot-sep">·</span>
+        <span>Nationwide Dispatch — All 48 States</span>
+      </p>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
