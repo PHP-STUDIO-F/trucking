@@ -491,9 +491,15 @@
                         </div>
                     </div>
                 </div>
-                <!-- <form action="save_quote.php" method="POST"> -->
+                <!-- <form action="web3forms" method="POST"> -->
                 <div class="contact-form">
-                    <form action="https://formsubmit.co/alexphpstudios@gmail.com" method="POST">
+                    <form action="https://api.web3forms.com/submit" method="POST">
+
+        <!-- Web3Forms Access Key -->
+        <input type="hidden" name="access_key" value="aee23a55-3754-417f-9da2-c5b970217395">
+
+        <!-- Email Subject -->
+        <input type="hidden" name="subject" value="New  Lead">
                         <div class="form-row">
                             <div class="form-group">
                                 <label>First Name</label>
@@ -544,6 +550,11 @@
                                 <option value="11+ Trucks">11+ Trucks</option>
                             </select>
                         </div>
+                        
+                            <div class="form-group">
+                                <label>Any Message</label>
+                                <input type="text" name="query" placeholder="Message">
+                            </div>
 
                         <button type="submit" class="btn">
                             Submit
