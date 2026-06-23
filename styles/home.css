@@ -1407,6 +1407,7 @@
                 display: block !important;
                 width: 100% !important;
             }
+            
 
             /* 3. DROPDOWN SUB-MENU LOGIC (Default mein hidden) */
             /* Yahan se humne parent .dropdown ka display rule hata diya hai taaki Cross (X) dabaane par poora menu bina tangee ke band ho sake */
@@ -1436,4 +1437,3 @@
                 padding-bottom: 6px !important;
             }
         }
-   
