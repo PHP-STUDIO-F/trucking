@@ -555,35 +555,26 @@
                                 <label>Any Message</label>
                                 <input type="text" name="query" placeholder="Message">
                             </div>
- <!-- ✅ 10DLC SMS CONSENT — fixes Rejection Code 2118 -->
-<div style="
-  background: rgba(249,115,22,0.07);
-  border: 1.5px solid #f97316;
-  border-radius: 10px;
-  padding: 16px 18px;
-  margin-bottom: 18px;
-">
-  <div style="display:flex; align-items:flex-start; gap:12px;">
-    <input
-      type="checkbox"
-      id="smsConsent"
-      name="smsConsent"
-      required
-      style="width:18px; min-width:18px; height:18px; margin-top:3px; accent-color:#f97316; cursor:pointer;"
-    />
-    <label for="smsConsent" style="font-size:12.5px; color:#080808; line-height:1.7; cursor:pointer;">
-      I agree to receive SMS/text messages from <strong style="color:#f97316;">Trucking With PHP</strong>
-      regarding my dispatch inquiry and services.
-      <strong style="color:#101010;">Message frequency varies.</strong>
-      <strong style="color:#0f0f0f;">Msg &amp; data rates may apply.</strong>
-      Reply <strong style="color:#f97316;">STOP</strong> to unsubscribe.
+ <!-- ✅ 10DLC COMPLIANT SMS CONSENT BLOCK -->
+<div style="background:rgba(249,115,22,0.07);border:2px solid #f97316;border-radius:10px;padding:18px 20px;margin-bottom:18px;">
+  <div style="display:flex;align-items:flex-start;gap:12px;">
+    <input type="checkbox" id="smsConsent" name="smsConsent" required
+      style="width:18px;min-width:18px;height:18px;margin-top:3px;accent-color:#f97316;cursor:pointer;flex-shrink:0;"/>
+    <label for="smsConsent" style="font-size:13px;color:#1d1e1f;line-height:1.7;cursor:pointer;margin:0;">
+      By submitting this form, I agree to receive SMS/text messages from
+      <strong style="color:#f97316;">Trucking With PHP</strong>
+      (+1 430-200-1380) about my dispatch inquiry and services.
+      <strong style="color:#0d0d0d;">Message frequency varies.</strong>
+      <strong style="color:#060606;">Msg &amp; data rates may apply.</strong>
+      Reply <strong style="color:#f97316;">STOP</strong> to unsubscribe at any time.
       Reply <strong style="color:#f97316;">HELP</strong> for help.
-      View our <a href="/privacy-policy" style="color:#f97316; text-decoration:underline;">Privacy Policy</a>
-      &amp; <a href="/sms-policy" style="color:#f97316; text-decoration:underline;">SMS Policy</a>.
+      &nbsp;<a href="/privacy-policy.html" style="color:#f97316;text-decoration:underline;">Privacy Policy</a>
+      &nbsp;&amp;&nbsp;
+      <a href="/privacy-policy.html#sms-consent" style="color:#f97316;text-decoration:underline;">SMS Policy</a>.
     </label>
   </div>
 </div>
-<!-- END SMS CONSENT -->
+<!-- END SMS CONSENT BLOCK -->
     
                         <button type="submit" class="btn">
                             Submit
