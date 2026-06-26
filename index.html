@@ -519,7 +519,7 @@
 
                         <div class="form-group">
                             <label>Phone Number *</label>
-                            <input type="tel" name="phone" placeholder="(555) 123-4567" required>
+                            <input type="tel" name="phone" placeholder="(555) 123-4567" required> 
                         </div>
 
                         <div class="form-row">
@@ -555,11 +555,32 @@
                                 <label>Any Message</label>
                                 <input type="text" name="query" placeholder="Message">
                             </div>
-
+ <div class="consent-box">
+      <div class="consent-row">
+        <input type="checkbox" id="smsConsent" name="smsConsent" required />
+        <label for="smsConsent" class="consent-text" style="font-weight:400; margin-bottom:0;">
+          I agree to receive SMS/text messages from <strong>Trucking With PHP</strong> about my dispatch inquiry, load updates, and service information. 
+          <strong>Message frequency varies.</strong> 
+          <strong>Msg &amp; data rates may apply.</strong>
+          <br /><br />
+          <a href="privacy-policy.html">View Privacy Policy &amp; SMS Terms</a>
+        </label>
+      </div>
+      <div class="sms-keywords">
+        <span class="keyword-pill">Reply <span>STOP</span> to unsubscribe</span>
+        <span class="keyword-pill">Reply <span>HELP</span> for help</span>
+        <span class="keyword-pill">24/7 Dispatch Support</span>
+      </div>
+    </div>
                         <button type="submit" class="btn">
                             Submit
                         </button>
-
+ <p class="fine-print">
+      By submitting, you agree to our <a href="/terms-of-service.html" >Terms of Service</a> and 
+      <a href="/privacy-policy.html" >Privacy Policy</a>. We will never sell your information.
+      SMS opt-in is not required to receive services.
+    </p>
+  </form>
                     </form>
     </section>
 
