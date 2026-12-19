@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /servicesloadbooking.html
+
+Sitemap: https://truckingwithphp.com/sitemap.xml
