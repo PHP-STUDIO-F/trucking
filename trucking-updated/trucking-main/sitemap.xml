@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://truckingwithphp.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://truckingwithphp.com/about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/service-load-booking.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://truckingwithphp.com/service-rate-confirmation.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/service-invoicing.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/service-driver-support.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/service-broker-setup.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/service-route-optimization.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/fleet-dry-van.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/fleet-reefer.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/fleet-flatbed.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/fleet-step-deck.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/fleet-box-truck.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/fleet-hotshot.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/fleet-power-only.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://truckingwithphp.com/carrier-packet.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://truckingwithphp.com/rate-calculator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://truckingwithphp.com/load-board-guide.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://truckingwithphp.com/faq.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://truckingwithphp.com/blog.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://truckingwithphp.com/careers.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://truckingwithphp.com/privacy-policy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://truckingwithphp.com/terms-of-service.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://truckingwithphp.com/coverage.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
